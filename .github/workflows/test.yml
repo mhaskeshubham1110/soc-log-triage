@@ -1,0 +1,21 @@
+name: Triage smoke test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run triage on the sample log
+        run: python triage.py sample_auth.log --threshold 5 | tee out.txt
+      - name: Check the brute-force IP is escalated
+        run: grep -E "203\.0\.113\.45.*ESCALATE" out.txt
+      - name: Check the typo-only IP is not flagged
+        run: |
+          if grep -E "198\.51\.100\.7.*(ESCALATE|BRUTE)" out.txt; then exit 1; fi
