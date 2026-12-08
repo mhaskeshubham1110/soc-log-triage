@@ -1,5 +1,7 @@
 # SOC Log Triage
 
+[![Triage smoke test](https://github.com/mhaskeshubham1110/soc-log-triage/actions/workflows/test.yml/badge.svg)](https://github.com/mhaskeshubham1110/soc-log-triage/actions/workflows/test.yml)
+
 A small Python script that triages SSH authentication logs the way an analyst would on first look: count failed logins per source IP, show which usernames were tried, and flag likely brute force.
 
 Standard library only. Python 3.8+.
@@ -29,6 +31,10 @@ IP               FAILS  USERS TRIED                 FLAG
 - **BRUTE-FORCE?** when an IP reaches the failure threshold.
 - **ESCALATE** when an IP at or above the threshold also has a successful login, the pattern that suggests a guessed credential worked.
 - An IP with a couple of failures followed by a success (a typo) is not flagged, to keep false positives down.
+
+## Tests
+
+A GitHub Action runs the script on the sample log on every push and checks that the brute-force IP is escalated and the typo-only IP is not.
 
 ## Limitations
 
